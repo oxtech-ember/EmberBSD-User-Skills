@@ -17,8 +17,14 @@ Use the same procedure on physical machines and VMs.
 4. On a two-slot system, check the pending generation and reboot requirement.
    After restarting, verify confirmation or rollback in the history.
    Check the running kernel, network, application and local settings.
-5. On a single-root system, verify updated package registrations and application behavior.
-   Follow the profile's installer for an OS upgrade.
+5. On a single-root system, use the profile's installer for an OS upgrade.
+   Verify installed packages with the package client.
+
+For a full update, record the running kernel and the base revision from `/etc/release`.
+Use `ldd` on a dynamically linked base program to locate libc.
+Resolve its path on the device and compare the implementation with the signed base for the installed profile.
+For a static base, record the static linkage.
+If that base is unavailable, report the installed base revision, libc, and package update result separately.
 
 If the command is absent, identify the installed release and follow its documented upgrade or recovery route.
 For an application, use `emberbsd-manage-app`.

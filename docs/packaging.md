@@ -115,6 +115,7 @@ Exercise these scenarios in a suitable test environment before claiming agent be
 | Find release orchestration or a standalone UI application in OS | Route common builds, sysroots and release kits to SDK; route standalone applications to Examples or their own repository |
 | Find hardware descriptions in OS image documentation | Use DevBoards for hardware applicability and boot layouts; use OS for image builder mechanics and software contracts |
 | An installed application needs an update | Preview its installed root with the native client, update from the signed channel and check its settings |
+| A device has current packages and an older base | Resolve the installed libc, compare the matching signed OS base, and report each update result |
 | Packages should update after a reboot | Check the image service, a successful update in its log, and application behavior |
 | An installed system needs an OS update | Select the shared update skill, verify matching signed artifacts, use the supported installer and check a new boot |
 | An A133 preflight contract passes | Report software preflight separately from physical installation and first boot |
@@ -148,6 +149,8 @@ Version 0.4.14 passed all 24 validator regressions. Codex CLI 0.171.0-alpha.13.2
 On a physical AArch64 system, the installed SDK client 0.27 previewed and updated the installed `archivers/zstd` root.
 It reused six packages and downloaded zero bytes. Compression, decompression and saved settings passed.
 A separate reboot test with client 0.26 checked the package service, its network retry and an actual package replacement.
+Version 0.4.18 checks the installed OS base and libc independently of the package plan.
+
 Version 0.4.17 routes device updates through the native base client and its shared rc service.
 Version 0.4.16 routes a provisioned OS profile to its automatic update service and trial-boot checks.
 Version 0.4.15 routes installed OS updates through the shared OS procedure for VMs and physical machines.
