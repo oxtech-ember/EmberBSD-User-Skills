@@ -33,9 +33,7 @@ Keep personal patch explanations in the personal repository unless a shared cont
 - Report observed results and missing evidence clearly.
 - Decide build reuse by the [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md).
   Reuse the recorded Git hash or input key as the input identity.
-- Require a causal regression test for a logic or behavior fix.
-  A trivial fix needs no regression test: step order, typos, paths, and similar mechanical corrections.
-  Such tests cost time and add no value.
+- Link to the [regression test rule](https://github.com/oxtech-ember/EmberBSD/blob/main/CONTRIBUTING.md#regression-tests) instead of restating it.
 - Refer to another skill by name, without a relative link into its folder.
 
 Each skill must retain its own `agents/openai.yaml`, icon and supporting files.

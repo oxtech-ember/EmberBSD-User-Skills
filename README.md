@@ -151,7 +151,6 @@ Run the [behavioral scenarios](tests/scenarios.md) after behavior changes.
 Personal Ports guidance reuses the current stack for each target ABI.
 Personal changes retain their own checks and provenance.
 Build guidance follows the [SDK tool selection procedure](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
-Select native and target Clang/LLVM separately. Use GCC only for an explicit platform requirement.
 
 Package checks do not execute device workflows or establish agent behavior.
 Desktop icon rendering and on-device acceptance require separate checks.

@@ -15,9 +15,8 @@ Record upstream and shared base revisions.
 Keep unrelated user edits and the last usable version.
 Make a focused personal patch through the owning recipe's mechanism.
 Use the supported cross-build path and matching EmberBSD target sysroot.
-Follow the [SDK tool selection procedure](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
-Use Clang/LLVM by default. Select GCC only for a documented platform limit, such as missing LLVM support.
-Select host and target families independently. Repair failures while retaining those selections.
+Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
+Repair failures within that selection.
 Use current shared dependency versions.
 Adapt dependency builds to the current shared compilers and libraries.
 
