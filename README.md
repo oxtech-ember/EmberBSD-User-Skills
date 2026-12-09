@@ -147,15 +147,7 @@ ruby scripts/check-package.rb
 
 Add `--codex` for isolated native discovery and icon path checks.
 Add `--grok` for an isolated Grok Build install of the committed `HEAD`.
-Version **0.3.1** passed those native checks with Codex CLI **0.159.2** on **2026-10-11**.
-Version **0.4.0** passed the local consistency checks on **2026-10-11**.
-See [packaging and acceptance](docs/packaging.md) for version-specific evidence and task scenarios.
-Version **0.4.1** passed package checks, 21 validator regressions, isolated skill checks, and native Codex discovery on **2026-10-15**.
-See the [DevBoards routing checks](docs/packaging.md#devboards-routing-acceptance) for evidence and limits.
-Version **0.4.2** added the Kimi Code manifest and passed package checks with 22 validator regressions on **2026-10-16**.
-See [Kimi Code manifest packaging](docs/packaging.md#kimi-code-manifest-packaging) for evidence and limits.
-Version **0.4.3** added the Grok Build catalog.
-See [Grok Build marketplace packaging](docs/packaging.md#grok-build-marketplace-packaging) for evidence and limits.
+Run the [behavioral scenarios](tests/scenarios.md) after behavior changes.
 Personal Ports guidance reuses the current stack for each target ABI.
 Personal changes retain their own checks and provenance.
 Build guidance follows the [SDK tool selection procedure](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
