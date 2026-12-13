@@ -66,9 +66,8 @@ Repair the owning implementation and verify the affected contract.
 Move existing common logic into a shared layer before extending it.
 Make the customization switchable through configuration.
 Pass device differences through generic properties and operation tables.
-Build on the development host with the current shared package stack for the target ABI.
-Reuse its shared objects, packages, and sysroot by their [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md).
-Keep incompatible ABIs separate.
+Use the [SDK workspace](sdk-workspace.md) on the development host.
+Reuse the current packages, objects, and sysroot by [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md) per target ABI.
 Make builds work on case-insensitive file systems.
 Use common Mesa and Plasma recipes for every board of each target ABI.
 Keep personal changes explicit and separate from shared package acceptance.
