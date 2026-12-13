@@ -57,6 +57,8 @@ For a requested source build, inspect the owning
 [Ports recipe](https://github.com/oxtech-ember/EmberBSD-Ports).
 Follow that recipe's build instructions.
 Select the current supported recipe and adapt dependencies when a snapshot is stale.
+Use the SDK application workflow for an independent CMake application source tree.
+Use the Ports recipe workflow for a third-party package patch or package build.
 
 Discover service ownership from package file lists and actual rc files.
 If the selected script implements `status`, `start`, or `restart`, use the authorized action.

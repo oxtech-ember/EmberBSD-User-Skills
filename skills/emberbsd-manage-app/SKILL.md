@@ -17,6 +17,8 @@ Use the package tool's supported transaction for the requested change.
 Use the actual rc script for an authorized service action.
 Keep one coherent dependency set.
 Repair affected consumers when a dependency changes.
+For a local CMake application, read the [SDK application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md).
+Use the updated `ember-sdk` client. Version 0.27 has no `app` subcommands.
 
 Reuse authorization for the exact target and action.
 Request confirmation only when deployment or destructive work exceeds that authorization.

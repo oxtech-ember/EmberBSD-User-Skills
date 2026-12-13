@@ -4,7 +4,7 @@ Instructions for AI agents that assist [EmberBSD](https://github.com/oxtech-embe
 Use real CLI/API tools to complete the requested task.
 Keep personal software changes in the user's selected Ports repository.
 
-Version **0.4.20** provides eleven small skills.
+Version **0.4.21** provides eleven small skills.
 Each task skill has a narrow trigger, short instructions, and its own required references.
 The two entry points select a task skill and link to conceptual guidance.
 The package uses [Agent Plugins](https://agent-plugins.org/) and [Agent Skills](https://agentskills.io/home).
@@ -42,6 +42,8 @@ Public source links provide instructions when another skill is unavailable.
 
 Personal third-party patches and their builds remain user tasks.
 A personal patch does not require an upstream PR.
+For an independent CMake application, use the SDK [application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md) for declared Ports roots, local builds, and host or selected-device checks.
+Use an updated `ember-sdk` client. Version 0.27 has no application commands.
 Select the package by the requested result when both packages are installed.
 Reuse authorization for the exact action, target, and data loss.
 Keep credentials, private traces, and backups out of public reports.
