@@ -16,7 +16,7 @@ def check(condition, message)
 end
 
 def read_json(path)
-  JSON.parse(File.read(path))
+  JSON.parse(File.read(path, encoding: Encoding::UTF_8))
 end
 
 def inside_package?(path)
@@ -192,7 +192,7 @@ begin
   writing_errors = []
   skills.each do |path|
     check(inside_package?(path), "skill escapes package: #{path}")
-    content = File.read(path)
+    content = File.read(path, encoding: Encoding::UTF_8)
     header = content.match(/\A---\r?\n(.*?)\r?\n---(?:\r?\n|\z)/m)
     check(header, "missing frontmatter: #{path}")
     metadata = YAML.safe_load(header[1])
@@ -208,7 +208,7 @@ begin
 
     check(File.realpath(presentation).start_with?(File.realpath(File.dirname(path)) + '/'),
           "presentation escapes skill: #{name}")
-    interface = YAML.safe_load(File.read(presentation)).fetch('interface')
+    interface = YAML.safe_load(File.read(presentation, encoding: Encoding::UTF_8)).fetch('interface')
     check(interface['display_name'].is_a?(String), "missing display name: #{name}")
     check((25..64).cover?(interface.fetch('short_description').length), "invalid short description: #{name}")
     check(interface.fetch('default_prompt').include?("$#{name}"), "default prompt must name skill: #{name}")

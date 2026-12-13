@@ -200,7 +200,7 @@ module SkillWriting
       end
       next unless fragment && !fragment.empty? && File.file?(target) && target.match?(/\.(?:md|markdown)\z/i)
 
-      unless anchors(File.read(target)).include?(URI::DEFAULT_PARSER.unescape(fragment))
+      unless anchors(File.read(target, encoding: Encoding::UTF_8)).include?(URI::DEFAULT_PARSER.unescape(fragment))
         "#{path}: missing markdown fragment: #{reference}"
       end
     end.compact
@@ -217,7 +217,7 @@ module SkillWriting
         found << "#{path}: markdown escapes skill"
         next
       end
-      content = File.read(path)
+      content = File.read(path, encoding: Encoding::UTF_8)
       lines = literal_lines(content)
       prose = units(lines)
       entry = File.expand_path(path) == File.join(File.expand_path(skill_root), 'SKILL.md')

@@ -58,8 +58,8 @@ class PackageCheckTest
     File.write(File.join(skill, 'SKILL.md'), "#{header}---\n\n#{body}")
   end
 
-  def check_package(root)
-    output, errors, status = Open3.capture3(RbConfig.ruby, 'scripts/check-package.rb', chdir: root)
+  def check_package(root, environment: {})
+    output, errors, status = Open3.capture3(environment, RbConfig.ruby, 'scripts/check-package.rb', chdir: root)
     [status.success?, output + errors]
   end
 
@@ -72,6 +72,15 @@ class PackageCheckTest
   def test_small_standalone_package_passes
     with_package do |root, _skill|
       success, output = check_package(root)
+      assert success, output
+      assert_match(/1 skill\(s\)/, output)
+    end
+  end
+
+  def test_utf8_skill_passes_in_ascii_locale
+    with_package do |root, skill|
+      write_skill(skill, body: "# Fixture\n\nInspect the target.\n\nRésumé: café, niño, Gerät.\n")
+      success, output = check_package(root, environment: { 'LANG' => 'C', 'LC_ALL' => 'C' })
       assert success, output
       assert_match(/1 skill\(s\)/, output)
     end
