@@ -15,3 +15,14 @@ Set `EMBERBSD_CACHE_ROOT` when you need another shared cache location.
 Keep work directories separate for each project and target.
 Reuse compatible outputs by the SDK [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md).
 Moving the workspace preserves the key. Host LLVM binaries, ABI and build settings can change it.
+
+## Application workflow
+
+Read the SDK [application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md#use-the-published-client).
+Darwin 0.29 includes `app` commands when released.
+Client 0.27 can run signed `fetch-artifact --artifact bootstrap-darwin-arm64-client` when current lists it.
+Do not clone SDK sources or claim publication before that check.
+Run `app deps` once. CMake and Meson always use SDK ccache.
+Run `app vendor` once for locked Cargo or Go dependencies, then reuse local state for offline builds.
+The SDK has no `app debug` command or on-device debugger.
+Use `app symbolize` to resolve device addresses against the matching local debug build.

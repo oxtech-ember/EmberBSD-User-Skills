@@ -17,9 +17,8 @@ Use the package tool's supported transaction for the requested change.
 Use the actual rc script for an authorized service action.
 Keep one coherent dependency set.
 Repair affected consumers when a dependency changes.
-For CMake, Meson, Cargo, Go or Python applications, read the [SDK application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md).
-Check `ember-sdk app --help`. For 0.27, use the source client procedure in that guide.
-Prepare missing dependencies once. Reuse the build directory and select the device explicitly.
+For CMake, Meson, Cargo, Go or Python applications, read the [SDK application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md#use-the-published-client).
+Read [SDK application limits](references/sdk-applications.md).
 Report cross-compiled tests separately from tests that ran.
 
 Reuse authorization for the exact target and action.

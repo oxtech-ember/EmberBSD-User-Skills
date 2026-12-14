@@ -4,7 +4,7 @@ Instructions for AI agents that assist [EmberBSD](https://github.com/oxtech-embe
 Use real CLI/API tools to complete the requested task.
 Keep personal software changes in the user's selected Ports repository.
 
-Version **0.4.22** provides eleven small skills.
+Version **0.4.23** provides eleven small skills.
 Each task skill has a narrow trigger, short instructions, and its own required references.
 The two entry points select a task skill and link to conceptual guidance.
 The package uses [Agent Plugins](https://agent-plugins.org/) and [Agent Skills](https://agentskills.io/home).
@@ -42,8 +42,16 @@ Public source links provide instructions when another skill is unavailable.
 
 Personal third-party patches and their builds remain user tasks.
 A personal patch does not require an upstream PR.
-For an independent CMake application, use the SDK [application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md) for declared Ports roots, local builds, and host or selected-device checks.
-Use an updated `ember-sdk` client. Version 0.27 has no application commands.
+For an independent application, use the SDK [application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md#use-the-published-client).
+Darwin 0.29 includes `app` commands when released.
+Client 0.27 can run signed `fetch-artifact --artifact bootstrap-darwin-arm64-client` without cloning when current lists it.
+Do not claim publication before that check.
+Follow the SDK's [signed artifact download procedure](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/sdk-client-install.md#download-one-release-artifact).
+Prepare dependencies once. CMake and Meson always use SDK ccache.
+Cargo and Go use `app vendor` before locked offline builds.
+Later iterations reuse local state.
+The SDK has no `app debug` command or on-device debugger.
+`app symbolize` resolves addresses using the matching local debug build.
 Select the package by the requested result when both packages are installed.
 Reuse authorization for the exact action, target, and data loss.
 Keep credentials, private traces, and backups out of public reports.

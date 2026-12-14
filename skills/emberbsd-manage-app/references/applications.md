@@ -57,7 +57,8 @@ For a requested source build, inspect the owning
 [Ports recipe](https://github.com/oxtech-ember/EmberBSD-Ports).
 Follow that recipe's build instructions.
 Select the current supported recipe and adapt dependencies when a snapshot is stale.
-Use the SDK application workflow for a CMake, Meson, Cargo, Go or Python project.
+Use the [SDK application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md#use-the-published-client) for SDK builds.
+For client availability and build limits, read [SDK application guidance](sdk-applications.md).
 Use the Ports recipe workflow for a third-party package patch or package build.
 
 Discover service ownership from package file lists and actual rc files.

@@ -9,8 +9,8 @@ Identify the behavior, application, repository, and acceptance case.
 Read [personal patch operations](references/personal-ports.md).
 Inspect the current release and owning recipe.
 Keep upstream sources, shared adaptations, and personal changes identifiable.
-For an independent CMake application source tree, use the [SDK application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md).
-Use the updated `ember-sdk` client. Version 0.27 has no `app` subcommands.
+For an independent application source tree, use the [SDK application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md#use-the-published-client).
+Read the SDK [workflow and client limits](references/sdk-workspace.md).
 
 Preserve source URLs, licenses, and integrity checks.
 Record upstream and shared base revisions.
