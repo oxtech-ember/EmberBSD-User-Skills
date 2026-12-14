@@ -27,8 +27,8 @@ pkg_info -R "$PACKAGE"
 ## Update installed packages
 
 Read `ember-update status` and `ember-update history` as an ordinary user.
-Run `ember-update check` as root to refresh the signed package selection.
-Use `ember-update apply` for an authorized update.
+For an authorized update, run `ember-update` as root without arguments.
+It checks the signed package selection, installs it and restarts at once when a two-slot system needs a restart.
 Check the resulting package versions, saved settings and a useful application action.
 
 For unattended updates, check `ember_update=YES` and `ember_update_packages=YES` in `/etc/rc.conf`.
