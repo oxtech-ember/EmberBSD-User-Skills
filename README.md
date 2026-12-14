@@ -4,7 +4,7 @@ Instructions for AI agents that assist [EmberBSD](https://github.com/oxtech-embe
 Use real CLI/API tools to complete the requested task.
 Keep personal software changes in the user's selected Ports repository.
 
-Version **0.4.24** provides eleven small skills.
+Version **0.4.25** provides eleven small skills.
 Each task skill has a narrow trigger, short instructions, and its own required references.
 The two entry points select a task skill and link to conceptual guidance.
 The package uses [Agent Plugins](https://agent-plugins.org/) and [Agent Skills](https://agentskills.io/home).
@@ -43,12 +43,14 @@ Public source links provide instructions when another skill is unavailable.
 Personal third-party patches and their builds remain user tasks.
 A personal patch does not require an upstream PR.
 For an independent application, use the SDK [application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md#use-the-published-client).
-Darwin 0.29 includes `app` commands when released.
-Client 0.27 can run signed `fetch-artifact --artifact bootstrap-darwin-arm64-client` without cloning when current lists it.
+Darwin arm64 client 0.30 includes `app`, vendor refresh, and the current Ports `selected-build` interface.
+Client 0.29 cannot source-install through the current Ports controller.
+Update through a signed standalone client or install a fresh bootstrap in a new empty prefix.
+Client 0.27 can run signed `fetch-artifact --artifact bootstrap-darwin-arm64-client` when current lists it.
 Do not claim publication before that check.
 Follow the SDK's [signed artifact download procedure](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/sdk-client-install.md#download-one-release-artifact).
 Prepare dependencies once. CMake and Meson always use SDK ccache.
-Cargo and Go use `app vendor` before locked offline builds.
+Cargo and Go use client 0.30 `app vendor` before locked offline builds; it retains one previous tree during refresh.
 Later iterations reuse local state.
 The SDK has no `app debug` command or on-device debugger.
 `app symbolize` resolves addresses using the matching local debug build.

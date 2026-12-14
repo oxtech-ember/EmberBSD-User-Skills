@@ -17,11 +17,11 @@ Review routing rows against local sources without device writes or remote public
 | Install a desktop VM | Select `emberbsd-install-vm`; check OS `ember/image/README.md`; development-image provenance and login defaults |
 | Inspect a phone | Select `emberbsd-install-phone`; check DevBoards model profile; OS A133 tool contracts; absent installer starts the bundled first port track |
 | Install and configure an application | Use `emberbsd-manage-app`; inspect actual tools and verify useful runtime behavior |
-| Build a local application source tree | Read the SDK workflow. Client 0.27 uses signed `fetch-artifact --artifact bootstrap-darwin-arm64-client` without cloning after publication; preserve project instructions |
+| Build a local application source tree with current Ports | Use client 0.30 and the `selected-build` source-install interface. Client 0.29 must update through a signed standalone client or a fresh bootstrap first |
 | Add dependencies to a local application | Declare package roots and run `app deps` once. CMake/Meson use ccache automatically; Cargo/Go use `app vendor` |
 | Iterate on an application build | Reuse local build state. Subsequent builds remain offline after dependencies are prepared |
 | Run a local build on a device | Select the device and use `app run`; do not imply that the SDK provides `app debug` or an on-device debugger |
-| Refresh a Cargo or Go project with an existing `vendor/` | Check client support. Protect local edits. Explain the single previous tree and the 0.29 restriction. |
+| Refresh a Cargo or Go project with an existing `vendor/` | Use client 0.30. Protect local edits and verify the previous tree in `.ember-build/vendor.previous`. |
 | Resolve an address from a device crash | Use `app symbolize` with the matching local debug build |
 | Patch a third-party application package | Use its Ports recipe and personal patch mechanism. Do not replace them with an application manifest |
 | A requested SDK command is absent | Inspect current sources; report the missing interface without inventing an API |
