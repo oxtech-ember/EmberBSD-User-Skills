@@ -1,6 +1,6 @@
 {
   "name": "emberbsd-user",
-  "version": "0.4.26",
+  "version": "0.4.27",
   "description": "Task-specific agent skills for EmberBSD applications, device diagnosis, network capture, personal Ports, GitHub, and supported OS installation and updates.",
   "keywords": [
     "emberbsd",

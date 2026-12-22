@@ -1,6 +1,6 @@
 ---
 name: emberbsd-personal-ports
-description: "Use when making or maintaining a personal EmberBSD application patch across upstream updates."
+description: "Use when building a personal EmberBSD Ports patch or maintaining it across upstream updates."
 ---
 
 # Maintain a personal EmberBSD patch
@@ -16,11 +16,11 @@ Preserve source URLs, licenses, and integrity checks.
 Record upstream and shared base revisions.
 Keep unrelated user edits and the last usable version.
 Make a focused personal patch through the owning recipe's mechanism.
-Use the supported cross-build path and matching EmberBSD target sysroot.
+Use the supported cross-build path and target sysroot.
 Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
 Repair failures within that selection.
-Use current shared dependency versions.
-Adapt dependency builds to the current shared compilers and libraries.
+Use current shared dependencies and compilers.
+Build and test the personal package locally.
 
 Test ordinary behavior and a relevant failure case on the selected target.
 If an update breaks the patch, diagnose and repair the changed source within scope; rebuild and rerun acceptance.

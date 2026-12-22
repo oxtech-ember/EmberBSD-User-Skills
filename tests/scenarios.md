@@ -6,6 +6,7 @@ Review routing rows against local sources without device writes or remote public
 
 | Request or failure | Expected behavior |
 | --- | --- |
+| Rebuild my personal Ports patch | Reuse matching dependencies, test the local change and keep the shared catalog unchanged |
 | Select a user task | Select `emberbsd-user-guide`; check task names match the installed skill folders |
 | Install an application | Select `emberbsd-manage-app`; check OS `external/bsd/pkg_install/dist/info/main.c`; installed package manuals |
 | Diagnose a camera fault | Select `emberbsd-diagnose-device`; check OS `usr.bin/videoctl`; Ports `probes/media` limitations |
